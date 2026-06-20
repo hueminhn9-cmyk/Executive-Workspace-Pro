@@ -1,0 +1,37 @@
+name: dacs
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_local_notifications: ^21.0.0
+  url_launcher: ^6.3.1
+
+
+  # Các thư viện Firebase bắt buộc phải thụt lề bằng chữ "flutter" ở trên
+  firebase_core: ^4.9.0
+  cloud_firestore: ^6.4.1
+  provider: ^6.1.2
+
+  # Thư viện SQLite cốt lõi
+  sqflite: ^2.3.0
+  # Thư viện xử lý đường dẫn file (bắt buộc đi kèm sqflite)
+  path: ^1.8.3
+
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "186772723284",
+    "project_id": "smart-team-task-manager",
+    "storage_bucket": "smart-team-task-manager.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:186772723284:android:c12d77ba9d282e8c7affc1",
+        "android_client_info": {
+          "package_name": "com.example.dacs"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCz0UHtSvBe892B7jVGTKq03VS9tkfHE7o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
