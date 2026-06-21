@@ -10,14 +10,18 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_local_notifications: ^21.0.0
+  flutter_local_notifications: ^22.0.1
   url_launcher: ^6.3.1
 
-
-  # Các thư viện Firebase bắt buộc phải thụt lề bằng chữ "flutter" ở trên
+  # Firebase
   firebase_core: ^4.9.0
   cloud_firestore: ^6.4.1
+  firebase_storage: ^13.4.3
   provider: ^6.1.2
+
+  # File & Image Picker
+  file_picker: ^11.0.2
+  image_picker: ^1.1.2
 
   # Thư viện SQLite cốt lõi
   sqflite: ^2.3.0
@@ -26,12 +30,14 @@ dependencies:
 
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.5
+  intl: ^0.20.2
+  timezone: ^0.11.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
-  flutter_lints: ^4.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

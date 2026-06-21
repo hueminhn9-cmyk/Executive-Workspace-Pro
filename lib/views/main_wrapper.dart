@@ -9,21 +9,25 @@ class MainWrapper extends StatefulWidget {
   const MainWrapper({super.key});
 
   static void changeTab(BuildContext context, int index) {
-    final state = context.findAncestorStateOfType<_MainWrapperState>();
+    final state = context.findAncestorStateOfType<MainWrapperState>();
     if (state != null) {
-      state.setState(() {
-        state._selectedIndex = index;
-      });
+      state.selectTab(index);
     }
   }
 
   @override
-  State<MainWrapper> createState() => _MainWrapperState();
+  State<MainWrapper> createState() => MainWrapperState();
 }
 
-class _MainWrapperState extends State<MainWrapper> {
+class MainWrapperState extends State<MainWrapper> {
   int _selectedIndex = 0;
   late final List<Widget> _screens;
+
+  void selectTab(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   void initState() {

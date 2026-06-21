@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'providers/task_provider.dart';
 import 'providers/user_provider.dart';
+import 'providers/personal_event_provider.dart';
 import 'views/login_screen.dart';
 import 'views/workspace_select_screen.dart';
 import 'models/user_model.dart';
@@ -12,12 +13,19 @@ import 'services/notification_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
 
-  // Initialize centralized local notifications service
+  // Khởi tạo Firebase
+  try {
+    await Firebase.initializeApp();
+    debugPrint('✅ Firebase initialized successfully');
+  } catch (e) {
+    debugPrint('❌ Firebase init error: $e');
+  }
+
+  // Khởi tạo Notification Service (bao gồm timezone)
   await NotificationService.init();
 
-  // Check SharedPreferences for active login session
+  // Kiểm tra session đăng nhập đã lưu
   final prefs = await SharedPreferences.getInstance();
   final String? savedEmail = prefs.getString('session_email');
   final String? savedPassword = prefs.getString('session_password');
@@ -33,6 +41,7 @@ void main() async {
       providers: [
         ChangeNotifierProvider(create: (_) => TaskProvider()),
         ChangeNotifierProvider(create: (_) => UserProvider()),
+        ChangeNotifierProvider(create: (_) => PersonalEventProvider()),
       ],
       child: MyApp(initialUser: loggedInUser),
     ),
@@ -47,16 +56,20 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     if (initialUser != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        Provider.of<UserProvider>(context, listen: false)
-            .setUser(
-              initialUser!.fullName,
-              initialUser!.email,
-              avatarUrl: initialUser!.avatarUrl,
-              jobTitle: initialUser!.jobTitle,
-              department: initialUser!.department,
-              bio: initialUser!.bio,
-              phoneNumber: initialUser!.phoneNumber,
-            );
+        // Restore user session
+        Provider.of<UserProvider>(context, listen: false).setUser(
+          initialUser!.fullName,
+          initialUser!.email,
+          avatarUrl: initialUser!.avatarUrl,
+          jobTitle: initialUser!.jobTitle,
+          department: initialUser!.department,
+          bio: initialUser!.bio,
+          phoneNumber: initialUser!.phoneNumber,
+        );
+
+        // Khởi tạo personal events listener
+        Provider.of<PersonalEventProvider>(context, listen: false)
+            .initEventsListener(initialUser!.email);
       });
     }
 
@@ -66,9 +79,15 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         primaryColor: const Color(0xFF1A237E),
         scaffoldBackgroundColor: const Color(0xFFF4F7FE),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF1A237E),
+          brightness: Brightness.light,
+        ),
+        useMaterial3: false,
       ),
-      // Auto-bypass login screen thẳng tới màn hình chọn nhóm riêng lẻ
-      home: initialUser != null ? const WorkspaceSelectScreen() : const LoginScreen(),
+      home: initialUser != null
+          ? const WorkspaceSelectScreen()
+          : const LoginScreen(),
     );
   }
 }
